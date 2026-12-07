@@ -88,6 +88,12 @@ services:
       - front-tier
     restart: "no"
 
+  web-kelompok:
+    build: ./web-kelompok
+    ports:
+      - "8090:80"
+
+
 volumes:
   db-data:
 
