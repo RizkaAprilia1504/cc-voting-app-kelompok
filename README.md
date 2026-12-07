@@ -1,65 +1,72 @@
-# Example Voting App
+# Aplikasi Voting di Container
 
-A simple distributed application running across multiple Docker containers.
+Project Tugas Besar Cloud Computing
 
-## Getting started
+Ilmu Komputer / Sistem Informasi  
+FMIPA Universitas Lampung
 
-Download [Docker Desktop](https://www.docker.com/products/docker-desktop) for Mac or Windows. [Docker Compose](https://docs.docker.com/compose) will be automatically installed. On Linux, make sure you have the latest version of [Compose](https://docs.docker.com/compose/install/).
+## Deskripsi
 
-This solution uses Python, Node.js, .NET, with Redis for messaging and Postgres for storage.
+Project ini menggunakan aplikasi contoh resmi Docker, yaitu `example-voting-app`, sebuah aplikasi voting sederhana untuk memilih kucing atau anjing.
 
-Run in this directory to build and run the app:
+Project ini bertujuan mempelajari arsitektur container, simulasi gangguan, monitoring, backup database, serta pembuatan container tambahan.
 
-```shell
-docker compose up
+## Komponen Aplikasi
+
+1. Vote
+2. Redis
+3. Worker
+4. Database PostgreSQL
+5. Result
+6. Web Kelompok
+
+## Teknologi
+
+- Docker
+- Docker Compose
+- PostgreSQL
+- Redis
+- Nginx
+- HTML
+
+## Anggota Kelompok
+
+1. Annisa Syifa Hakim - 2417051019
+2. Sakinah - 2417051022
+3. Khaila Noverisya Nurdi - 2417051024
+4. Kirana Aditya Moza - 2417051057
+5. Rizka Aprilia - 2417051066
+
+## Menjalankan Aplikasi
+
+Pastikan Docker Desktop sudah berjalan.
+
+Jalankan perintah berikut di folder project:
+
+```bash
+docker compose up -d --build
 ```
 
-The `vote` app will be running at [http://localhost:8080](http://localhost:8080), and the `results` will be at [http://localhost:8081](http://localhost:8081).
+Periksa container:
 
-Alternately, if you want to run it on a [Docker Swarm](https://docs.docker.com/engine/swarm/), first make sure you have a swarm. If you don't, run:
-
-```shell
-docker swarm init
+```bash
+docker compose ps
 ```
 
-Once you have your swarm, in this directory run:
+Aplikasi dapat diakses melalui:
 
-```shell
-docker stack deploy --compose-file docker-stack.yml vote
-```
+- Voting: http://localhost:8080
+- Hasil Voting: http://localhost:8081
+- Web Kelompok: http://localhost:8090
 
-## Run the app in Kubernetes
+## Arsitektur
 
-The folder k8s-specifications contains the YAML specifications of the Voting App's services.
+Aplikasi terdiri dari lima komponen utama dari repository Docker dan satu web tambahan milik kelompok.
 
-Run the following command to create the deployments and services. Note it will create these resources in your current namespace (`default` if you haven't changed it.)
+Alur utama:
+User → Vote → Redis → Worker → PostgreSQL → Result → User
 
-```shell
-kubectl create -f k8s-specifications/
-```
+## Sumber
 
-The `vote` web app is then available on port 31000 on each host of the cluster, the `result` web app is available on port 31001.
-
-To remove them, run:
-
-```shell
-kubectl delete -f k8s-specifications/
-```
-
-## Architecture
-
-![Architecture diagram](architecture.excalidraw.png)
-
-* A front-end web app in [Python](/vote) which lets you vote between two options
-* A [Redis](https://hub.docker.com/_/redis/) which collects new votes
-* A [.NET](/worker/) worker which consumes votes and stores them in…
-* A [Postgres](https://hub.docker.com/_/postgres/) database backed by a Docker volume
-* A [Node.js](/result) web app which shows the results of the voting in real time
-
-## Notes
-
-The voting application only accepts one vote per client browser. It does not register additional votes if a vote has already been submitted from a client.
-
-This isn't an example of a properly architected perfectly designed distributed app... it's just a simple
-example of the various types of pieces and languages you might see (queues, persistent data, etc), and how to
-deal with them in Docker at a basic level.
+Repository aplikasi asli:
+https://github.com/dockersamples/example-voting-app
